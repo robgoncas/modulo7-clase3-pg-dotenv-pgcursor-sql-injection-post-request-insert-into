@@ -413,7 +413,7 @@ app.get('/libros/buscar', async (req, res) => {
         // ✅ FORMA CORRECTA - CONSULTA PARAMETRIZADA
         const queryText = 'SELECT * FROM libros WHERE titulo ILIKE $1';
         const values = [`%${titulo}%`];
-        
+
         const result = await pool.query(queryText, values);
         
         res.json({
@@ -460,8 +460,8 @@ app.post('/autores', async (req, res) => {
         
         res.status(201).json({
             success: true,
-            message: 'Autor creado exitosamente',
-            data: result.rows[0]
+            message: 'Autor creado exitosamente:',
+            autor: result.rows[0]
         });
         
     } catch (error) {
@@ -583,6 +583,10 @@ app.get('/libros/array-mode', async (req, res) => {
         };
         
         const result = await pool.query(queryConfig);
+
+        console.log('📦 Resultados en modo array:', result.rows);
+        console.table(result.rows);
+
         
         const formattedRows = result.rows.map(row => ({
             id: row[0],
